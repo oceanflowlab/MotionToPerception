@@ -1,0 +1,103 @@
+####################################
+# General settings (training split)
+####################################
+
+NAME: 1222_PELearn_Diff_Latent1_MEncDec49_MdiffEnc49_bs64_clip_uncond75_01
+DEBUG: False
+ACCELERATOR: 'gpu'
+DEVICE: [0]
+
+#####################################
+# Training settings
+#####################################
+TRAIN:
+  STAGE: diffusion
+  DATASETS: ['humanml3d']
+  NUM_WORKERS: 8
+  BATCH_SIZE: 64
+  END_EPOCH: 2000
+
+  RESUME: ''
+  PRETRAINED_VAE: ''
+  OPTIM:
+    TYPE: AdamW
+    LR: 1e-4
+  ABLATION:
+    SKIP_CONNECT: True
+    PE_TYPE: mld
+    DIFF_PE_TYPE: mld
+
+#####################################
+# Validation settings
+#####################################
+EVAL:
+  DATASETS: ['humanml3d']
+  BATCH_SIZE: 32
+  SPLIT: val
+
+#####################################
+# Testing settings (validation during training)
+#####################################
+TEST:
+  CHECKPOINTS: ./checkpoints/1222_mld_humanml3d_FID041.ckpt
+  DATASETS: ['humanml3d']
+  SPLIT: val
+  BATCH_SIZE: 1
+  MEAN: False
+  NUM_SAMPLES: 1
+  FACT: 1
+
+#####################################
+# Dataset settings
+#####################################
+DATASET:
+  JOINT_TYPE: 'humanml3d'
+
+#####################################
+# Metric settings
+#####################################
+METRIC:
+  TYPE: ['TemosMetric', 'TM2TMetrics']
+
+#####################################
+# Training losses settings
+#####################################
+LOSS:
+  TYPE: mld
+  LAMBDA_LATENT: 1.0e-5
+  LAMBDA_KL: 1.0e-4
+  LAMBDA_REC: 1.0
+  LAMBDA_GEN: 1.0
+  LAMBDA_CROSS: 1.0
+  LAMBDA_CYCLE: 0.0
+  LAMBDA_PRIOR: 0.0
+  DIST_SYNC_ON_STEP: False
+
+#####################################
+# Model settings
+#####################################
+model:
+  vae: true
+  model_type: mld
+  condition: 'text'
+  latent_dim: [1, 256]
+  ff_size: 1024
+  num_layers: 9
+  num_head: 4
+  droupout: 0.1
+  activation: gelu
+  guidance_scale: 7.5
+  guidance_uncondp: 0.1
+
+#####################################
+# Logger settings
+#####################################
+LOGGER:
+  SACE_CHECKPOINT_EPOCH: 200
+  LOG_EVERY_STEPS: 1
+  VAL_EVERY_STEPS: 200
+  TENSORBOARD: True
+  WANDB:
+    PROJECT: null
+    OFFLINE: False
+    RESUME_ID: null

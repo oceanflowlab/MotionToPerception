@@ -1,0 +1,43 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.DS_Store
+
+# Environments and experiment tracking
+.env
+.venv/
+venv/
+wandb/
+runs/
+experiments/
+eval_results/
+renders/
+
+# Datasets and third-party dependencies
+/datasets/
+/deps/
+/checkpoints/
+/models/
+
+# Model checkpoints, caches, and binary artifacts
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz
+*.wav
+*.mp3
+*.zip
+*.tar
+*.tar.gz
+*.gif
+*.mp4

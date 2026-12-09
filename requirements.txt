@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cu117
+
+torch==1.13.1+cu117
+torchvision==0.14.1+cu117
+pytorch-lightning==1.7.7
+diffusers==0.17.1
+transformers==4.30.2
+omegaconf==2.3.1
+numpy==1.26.4
+scipy==1.15.3
+einops==0.8.2
+numba==0.60.0
+Pillow==11.1.0
+PyYAML==6.0.3
+scikit-learn==1.7.2
+smplx==0.1.28
+spacy==3.8.11
+tqdm==4.68.4
+trimesh==3.9.24
+rich
